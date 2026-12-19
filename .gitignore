@@ -41,3 +41,5 @@ Thumbs.db
 /temp/
 /docs_ui_*.png
 /_*.png
+# build-only dependency (sparse clone, see vendor/README.md)
+/XV2-Tools/

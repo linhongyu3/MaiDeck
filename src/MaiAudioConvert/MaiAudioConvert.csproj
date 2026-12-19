@@ -18,7 +18,7 @@
     <DefineConstants>$(DefineConstants);SaveEditor</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\XV2-Tools\AcbCore\AcbCore.csproj" />
+    <ProjectReference Include="..\..\XV2-Tools\AcbCore\AcbCore.csproj" />
     <PackageReference Include="NAudio" Version="2.2.1" />
   </ItemGroup>
 </Project>
