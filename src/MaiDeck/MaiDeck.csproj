@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MaiDeck</AssemblyName>
+    <RootNamespace>MaiDeck</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>MaiDeck</Product>
+    <AssemblyTitle>MaiDeck · 舞萌 DX 日服 1.71 工具箱</AssemblyTitle>
+    <Description>舞萌 DX 日服 1.71 本地工具箱（原生桌面客户端）</Description>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- Slim build: framework-dependent, uses the installed .NET 10 Desktop Runtime (this PC has 10.0.8).
+         For a machine without .NET 10 use: dotnet publish ... -p:SelfContained=true (much larger). -->
+    <SelfContained>false</SelfContained>
+    <!-- Default: a portable folder app (app\MaiDeck.exe + runtime + assets + tools). No extraction at runtime.
+         Build with -p:PortableSingleFile=true to get an optional single-file exe with embedded resources. -->
+    <PortableSingleFile Condition="'$(PortableSingleFile)' == ''">false</PortableSingleFile>
+    <PublishSingleFile Condition="'$(PortableSingleFile)' == 'true'">true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract Condition="'$(PortableSingleFile)' == 'true'">true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(PortableSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MaiDeck.Core\MaiDeck.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <!-- Only for the optional single-file build; the folder app ships assets/ and vendor/ next to the exe. -->
+  <ItemGroup Condition="'$(PortableSingleFile)' == 'true'">
+    <EmbeddedResource Include="..\..\assets\default_cover.png" LogicalName="default_cover.png" />
+    <EmbeddedResource Include="..\..\assets\jackets\*.jpg" LogicalName="jackets/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\vendor\MuConvert\MuConvert.exe" LogicalName="MuConvert.exe" />
+    <EmbeddedResource Include="..\..\vendor\MuConvert\LICENSE" LogicalName="MuConvert.LICENSE" />
+    <EmbeddedResource Include="..\..\vendor\MuConvert\NOTICE.txt" LogicalName="MuConvert.NOTICE.txt" />
+  </ItemGroup>
+
+</Project>

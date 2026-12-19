@@ -1,0 +1,357 @@
+<UserControl x:Class="MaiDeck.Views.AimeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource UiFont}">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="AimePlayTemplate">
+            <Border Style="{StaticResource FlatCard}" Padding="12" Margin="0,0,0,9" Background="#FFFFFF">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Width="64" Height="64" CornerRadius="14" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{Binding Jacket}" Stretch="UniformToFill"/>
+                        </Border.Background>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <WrapPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Title}" FontSize="14.5" FontWeight="SemiBold" Foreground="#102B3D" TextTrimming="CharacterEllipsis" MaxWidth="420" VerticalAlignment="Center"/>
+                            <Border Background="{Binding DiffBg}" CornerRadius="6" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding DifficultyText}" Foreground="{Binding DiffFg}" FontSize="10" FontWeight="Bold"/>
+                            </Border>
+                            <TextBlock Text="{Binding LevelMeta}" FontSize="11.5" Foreground="#5E7A8C" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                            <Border Visibility="{Binding NewBadgeVisibility}" Background="#FFF4DC" CornerRadius="5" Padding="5,1" Margin="7,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="NEW" FontFamily="{StaticResource NumFont}" FontSize="9.5" FontWeight="Bold" Foreground="#A06A12"/>
+                            </Border>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding Artist}" FontSize="11.5" Foreground="#6F8A9B" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                        <WrapPanel Margin="0,6,0,0" Orientation="Horizontal">
+                            <TextBlock Text="{Binding TrackDateText}" FontSize="10.5" Foreground="#8AA2B2" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="{Binding FastLateText}" FontSize="10.5" Foreground="#8AA2B2" VerticalAlignment="Center"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding JudgementText}" FontSize="10" Foreground="#7892A4" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="12,0,0,0" MinWidth="144">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding AchievementText}" FontFamily="{StaticResource NumFont}" FontSize="20" FontWeight="Bold" Foreground="#0E2433" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding RankLabel}" FontFamily="{StaticResource NumFont}" FontSize="16" FontWeight="Bold" Foreground="{Binding RankFg}" VerticalAlignment="Bottom" Margin="8,0,0,1"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding RatingChangeText}" Visibility="{Binding RatingChangeVisibility}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding RatingChangeFg}" HorizontalAlignment="Right" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AimeScoreTemplate">
+            <Border Style="{StaticResource FlatCard}" Padding="12" Margin="0,0,12,9" Background="#FFFFFF">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Width="52" Height="52" CornerRadius="12" VerticalAlignment="Center" Margin="0,0,11,0">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{Binding Jacket}" Stretch="UniformToFill"/>
+                        </Border.Background>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="#102B3D" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Artist}" FontSize="11" Foreground="#6F8A9B" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                        <WrapPanel Margin="0,5,0,0">
+                            <Border Background="{Binding DiffBg}" CornerRadius="5" Padding="5,1" Margin="0,0,6,0">
+                                <TextBlock Text="{Binding DifficultyText}" Foreground="{Binding DiffFg}" FontSize="9.5" FontWeight="Bold"/>
+                            </Border>
+                            <TextBlock Text="{Binding LevelMeta}" FontSize="11" Foreground="#5E7A8C" VerticalAlignment="Center"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding AchievementText}" FontFamily="{StaticResource NumFont}" FontSize="16.5" FontWeight="Bold" Foreground="#0E2433" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding RankLabel}" FontFamily="{StaticResource NumFont}" FontSize="13" FontWeight="Bold" Foreground="{Binding RankFg}" VerticalAlignment="Bottom" Margin="6,0,0,1"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding SubText}" FontSize="10" Foreground="#8AA2B2" HorizontalAlignment="Right" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="0,0,8,20">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="AIME CARD · GAME DATA" Style="{StaticResource PageEyebrow}"/>
+                    <TextBlock Text="Aime 卡 · 游戏数据" Style="{StaticResource PageTitle}"/>
+                    <Border Width="42" Height="4" CornerRadius="2" Background="{StaticResource PrimaryGradientBrush}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                    <TextBlock Text="读取实体 Aime 卡：用 PC/SC 读卡器（ACR122U、PaSoRi RC-S300 等）实际刷卡，或输入游戏「查看卡号」显示的卡号；也兼容本机 DEVICE\aime.txt / felica.txt。读取后查看这张卡的游戏存档：玩家资料、游玩统计、最近游玩与已游玩谱面成绩。" Style="{StaticResource PageDesc}"/>
+                </StackPanel>
+                <Button x:Name="RefreshBtn" Style="{StaticResource BtnSecondary}" Content="刷新数据" Padding="12,6" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,0,0" Click="RefreshBtn_Click" AutomationProperties.AutomationId="aime-refresh"/>
+            </Grid>
+
+            <!-- read an entity Aime card (PC/SC reader or manual card number) -->
+            <Border Style="{StaticResource FlatCard}" Background="#F8FCFF" Padding="13,10" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <TextBlock Text="读取实体 Aime 卡" FontSize="13" FontWeight="SemiBold" Foreground="#1E3D50"/>
+                        <TextBlock Text="把实体 Aime 卡放在 PC/SC 读卡器上，点「读取实体 Aime 卡」（20 秒内有效）；没有读卡器时可输入游戏「查看卡号」显示的 20 / 16 位卡号。" FontSize="11.5" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBox x:Name="ManualCodeBox" Style="{StaticResource InputBox}" Width="190" Height="36" MinHeight="0" Padding="10,6" FontFamily="{StaticResource NumFont}" FontSize="12.5" ToolTip="游戏「查看卡号」显示的 20 位（经典 Aime）或 16 位（FeliCa）卡号" AutomationProperties.AutomationId="aime-card-manual-input" AutomationProperties.Name="实体 Aime 卡号"/>
+                        <Button x:Name="ManualReadBtn" Style="{StaticResource BtnSecondary}" Content="用卡号读取" Padding="12,6" FontSize="12" Margin="8,0,0,0" Click="ManualReadBtn_Click" AutomationProperties.AutomationId="aime-card-manual-read"/>
+                        <Button x:Name="ScanPhysicalBtn" Style="{StaticResource BtnPrimary}" Content="读取实体 Aime 卡" Padding="14,7" FontSize="12.5" Margin="8,0,0,0" Click="ScanPhysicalBtn_Click" AutomationProperties.AutomationId="aime-card-scan"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border x:Name="ScanStatusBorder" Visibility="Collapsed" Background="#F1FAFF" BorderBrush="#CDECFB" BorderThickness="1" CornerRadius="11" Padding="11,8" Margin="0,8,0,0">
+                <TextBlock x:Name="ScanStatusText" FontSize="12" Foreground="#245A73" TextWrapping="Wrap" LineHeight="19" AutomationProperties.AutomationId="aime-scan-status"/>
+            </Border>
+
+            <!-- login required -->
+            <Border x:Name="LoginPanel" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,18,0,0" Padding="28,24">
+                <StackPanel>
+                    <Border Width="46" Height="46" CornerRadius="14" Background="#EAF8FF" HorizontalAlignment="Left">
+                        <TextBlock Text="▣" FontFamily="{StaticResource GlyphFont}" FontSize="20" Foreground="{StaticResource PrimaryDeepBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="登录 Aqua Net 后读取 Aime 卡游戏数据" FontSize="19" FontWeight="Bold" Foreground="{StaticResource InkBrush}" Margin="0,14,0,0"/>
+                    <TextBlock Text="Aime 卡访问码会从本机游戏目录 DEVICE\aime.txt 读取；读取游戏存档数据需要先登录 Aqua Net 账号（使用 B50 页的登录）。登录后回到这里即可自动读取。" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="21" Margin="0,8,0,0"/>
+                    <Border Background="#F7FCFF" BorderBrush="#E9F4FA" BorderThickness="1" CornerRadius="12" Padding="12,9" Margin="0,14,0,0">
+                        <TextBlock x:Name="LoginLocalCardText" Text="本机 Aime 卡：正在读取…" FontSize="12.5" Foreground="#35566B" TextWrapping="Wrap" AutomationProperties.AutomationId="aime-login-local-card"/>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button x:Name="GoLoginBtn" Style="{StaticResource BtnPrimary}" Content="前往 B50 页登录" Click="GoLoginBtn_Click" AutomationProperties.AutomationId="aime-goto-login"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- loading -->
+            <StackPanel x:Name="LoadingPanel" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,80,0,80">
+                <ProgressBar Style="{StaticResource ThinProgress}" IsIndeterminate="True" Width="210"/>
+                <TextBlock x:Name="LoadingText" Text="正在读取本机 Aime 卡与游戏数据…" FontSize="13.5" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+            </StackPanel>
+
+            <!-- error -->
+            <Border x:Name="ErrorPanel" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,18,0,0" Padding="28,24" MaxWidth="620" HorizontalAlignment="Left">
+                <StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="22" Background="#FFF4F3" HorizontalAlignment="Left">
+                        <TextBlock Text="!" FontFamily="{StaticResource NumFont}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource DangerBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="读取 Aime 卡游戏数据失败" FontSize="18" FontWeight="Bold" Foreground="{StaticResource InkBrush}" Margin="0,12,0,0"/>
+                    <TextBlock x:Name="ErrorMessage" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="21" Margin="0,7,0,0" AutomationProperties.AutomationId="aime-error"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button x:Name="ErrorRetryBtn" Style="{StaticResource BtnPrimary}" Content="重试" Click="ErrorRetryBtn_Click"/>
+                        <Button x:Name="ErrorLoginBtn" Style="{StaticResource BtnSecondary}" Content="重新登录" Margin="10,0,0,0" Click="GoLoginBtn_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- content -->
+            <StackPanel x:Name="ContentPanel" Visibility="Collapsed">
+                <Border x:Name="WarnBanner" Visibility="Collapsed" Background="#FFF8EC" BorderBrush="#F3DCB2" BorderThickness="1" CornerRadius="12" Padding="11,8" Margin="0,14,0,0">
+                    <TextBlock x:Name="WarnText" Foreground="#8A5A12" FontSize="12" TextWrapping="Wrap" LineHeight="19"/>
+                </Border>
+
+                <Grid Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="356"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Aime card visual -->
+                    <Border Grid.Column="0" CornerRadius="20" Padding="22,18" Height="214">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#8ADDFF" Offset="0"/>
+                                <GradientStop Color="#5DC9FF" Offset="0.55"/>
+                                <GradientStop Color="#2CA6EC" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Opacity="0.18" Color="#1978A5"/>
+                        </Border.Effect>
+                        <Grid ClipToBounds="True">
+                            <Ellipse Width="200" Height="200" Fill="#26FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-98,-70,0" IsHitTestVisible="False"/>
+                            <Ellipse Width="120" Height="120" Fill="#18FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-38,-50" IsHitTestVisible="False"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <TextBlock Text="AIME" FontFamily="{StaticResource NumFont}" FontSize="22" FontWeight="Bold" Foreground="#06364F" VerticalAlignment="Center"/>
+                                    <Border x:Name="CardTypeBadge" Background="#33FFFFFF" CornerRadius="8" Padding="8,3" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock x:Name="CardTypeText" Text="MASTER CARD" FontFamily="{StaticResource NumFont}" FontSize="9.5" FontWeight="Bold" Foreground="#06364F"/>
+                                    </Border>
+                                </Grid>
+                                <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                                    <TextBlock Text="ACCESS CODE" FontFamily="{StaticResource NumFont}" FontSize="9.5" FontWeight="Bold" Foreground="#0B5571"/>
+                                    <TextBlock x:Name="CardCodeText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="25" FontWeight="Bold" Foreground="#052B40" Margin="0,2,0,0" AutomationProperties.AutomationId="aime-card-code"/>
+                                </StackPanel>
+                                <Grid Grid.Row="2">
+                                    <StackPanel>
+                                        <TextBlock x:Name="CardHolderText" Text="—" FontSize="14" FontWeight="SemiBold" Foreground="#052B40"/>
+                                        <TextBlock x:Name="CardDatesText" Text="—" FontSize="10.5" Foreground="#0B4A63" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="CardIdText" Text="" FontFamily="{StaticResource NumFont}" FontSize="11" FontWeight="Bold" Foreground="#06364F" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- profile -->
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0" Padding="22,18">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="PLAYER PROFILE · 游戏存档资料" Style="{StaticResource PageEyebrow}"/>
+                                <TextBlock x:Name="ProfileSourceText" FontSize="10.5" Foreground="{StaticResource Muted2Brush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock x:Name="ProfileNameText" Text="—" FontSize="25" FontWeight="Bold" Foreground="{StaticResource InkBrush}" VerticalAlignment="Center" AutomationProperties.AutomationId="aime-player-name"/>
+                                <Border Background="#F0FAFF" BorderBrush="#D8F0FC" BorderThickness="1" CornerRadius="8" Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="ProfileTitleText" Text="称号 · —" FontSize="10.5" FontWeight="SemiBold" Foreground="#0C729C" AutomationProperties.AutomationId="aime-player-title"/>
+                                </Border>
+                            </StackPanel>
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Bottom">
+                                    <TextBlock Text="RATING" FontFamily="{StaticResource NumFont}" FontSize="10" FontWeight="Bold" Foreground="#7D98A9" VerticalAlignment="Bottom" Margin="0,0,7,6"/>
+                                    <TextBlock x:Name="ProfileRatingText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="38" FontWeight="Bold" Foreground="{StaticResource InkBrush}" LineHeight="40" AutomationProperties.AutomationId="aime-player-rating"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,3">
+                                    <StackPanel Margin="0,0,22,0">
+                                        <TextBlock Text="最高 Rating" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                        <TextBlock x:Name="ProfileHighestText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="19" FontWeight="Bold" Foreground="{StaticResource InkBrush}" AutomationProperties.AutomationId="aime-player-highest"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="游玩次数" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                        <TextBlock x:Name="ProfilePlayCountText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="19" FontWeight="Bold" Foreground="{StaticResource InkBrush}" AutomationProperties.AutomationId="aime-player-playcount"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                            <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,11,0,9"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock x:Name="ProfileIdLine" Text="玩家 ID —" FontSize="11.5" Foreground="#456679" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="ProfileVersionLine" Text="版本 —" FontSize="11.5" Foreground="#456679" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock x:Name="ProfileLastPlayLine" Text="最近游玩 —" FontSize="11.5" Foreground="#456679" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="ProfileFirstPlayLine" Text="初次游玩 —" FontSize="11.5" Foreground="#456679" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock x:Name="ProfileCommentText" Text="" FontSize="11.5" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,7,0,0" Visibility="Collapsed"/>
+                            <TextBlock x:Name="CardSourceText" Text="" FontSize="10.5" Foreground="{StaticResource Muted2Brush}" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.AutomationId="aime-card-source"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- statistics -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="游玩统计" FontSize="16" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                            <TextBlock x:Name="StatsSummaryText" Text="—" FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <UniformGrid Grid.Column="1" Columns="6">
+                            <StackPanel>
+                                <TextBlock Text="通关" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock x:Name="StatClearText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="22" FontWeight="Bold" Foreground="#0E2433" AutomationProperties.AutomationId="aime-stat-clear"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Full Combo" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock x:Name="StatFcText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="22" FontWeight="Bold" Foreground="#0E2433"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Full Sync" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock x:Name="StatFsText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="22" FontWeight="Bold" Foreground="#0E2433"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="All Perfect" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock x:Name="StatApText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="22" FontWeight="Bold" Foreground="#0E2433"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="SSS / SSS+" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock x:Name="StatSssText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="22" FontWeight="Bold" Foreground="#0E2433"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="已游玩谱面" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock x:Name="StatScoresText" Text="—" FontFamily="{StaticResource NumFont}" FontSize="22" FontWeight="Bold" Foreground="#0E2433" AutomationProperties.AutomationId="aime-stat-scores"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+
+                <!-- recent plays -->
+                <StackPanel Margin="0,20,0,0">
+                    <Grid Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="42" Height="42" CornerRadius="13" Background="{StaticResource SectionChipGradientBrush}" VerticalAlignment="Center">
+                                <TextBlock Text="01" FontFamily="{StaticResource NumFont}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource PrimaryDeepBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="最近游玩" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="来自游戏存档的游玩记录，含判定明细与 Rating 变化（playlog/listDetail）" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Background="#F3FAFE" BorderBrush="#E3F1F9" BorderThickness="1" CornerRadius="11" Padding="10,4" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock x:Name="RecentCountText" Text="0 次" FontFamily="{StaticResource NumFont}" FontSize="11.5" FontWeight="SemiBold" Foreground="#527083" AutomationProperties.AutomationId="aime-recent-count"/>
+                        </Border>
+                    </Grid>
+                    <ItemsControl x:Name="RecentList" ItemTemplate="{StaticResource AimePlayTemplate}"/>
+                    <Border x:Name="RecentEmpty" Style="{StaticResource FlatCard}" Visibility="Collapsed" Padding="22">
+                        <TextBlock Text="这张卡还没有游玩记录。" FontSize="12.5" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- scores -->
+                <StackPanel Margin="0,18,0,0">
+                    <Grid Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="42" Height="42" CornerRadius="13" Background="#EAF3F8" VerticalAlignment="Center">
+                                <TextBlock Text="02" FontFamily="{StaticResource NumFont}" FontSize="13" FontWeight="Bold" Foreground="#2E6A85" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="已游玩谱面成绩" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="该 Aime 卡游戏存档中记录的全部已游玩谱面（profile/export · userMusicDetailList）" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Background="#F3FAFE" BorderBrush="#E3F1F9" BorderThickness="1" CornerRadius="11" Padding="10,4" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock x:Name="ScoresCountText" Text="0 张" FontFamily="{StaticResource NumFont}" FontSize="11.5" FontWeight="SemiBold" Foreground="#527083" AutomationProperties.AutomationId="aime-scores-count"/>
+                        </Border>
+                    </Grid>
+                    <ItemsControl x:Name="ScoresList" ItemTemplate="{StaticResource AimeScoreTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    <Border x:Name="ScoresEmpty" Style="{StaticResource FlatCard}" Visibility="Collapsed" Padding="22">
+                        <TextBlock Text="存档中还没有已游玩谱面成绩。" FontSize="12.5" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+
+                <TextBlock x:Name="FootText" Text="" FontSize="11.5" Foreground="#8AA2B2" TextWrapping="Wrap" Margin="2,8,0,16"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

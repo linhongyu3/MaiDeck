@@ -1,0 +1,43 @@
+# ===================== 构建产物 =====================
+# 便携发布目录（本地产出，不进仓库）
+/app/
+/_build_publish/
+/_build_old/
+/_build_audio/
+# .NET 编译中间产物
+[Bb]in/
+[Oo]bj/
+*.pdb
+*.user
+*.suo
+
+# ===================== 游戏资源（版权方内容，勿提交）=====================
+# 1562 张曲目封面是从玩家本机游戏的 .ab 资源提取的，属 SEGA/曲目版权方。
+# 由 tools/extract-jackets.ps1 在本机生成。
+/assets/jackets.zip
+/assets/jackets/
+
+# ===================== 第三方二进制（勿提交，按 vendor/README.md 获取）=====================
+/vendor/MuConvert/MuConvert.exe
+/vendor/MaiAudioConvert/
+/vendor/MuConvert/MuConvert.exe.old
+
+# ===================== 用户数据 / 凭据（隐私）=====================
+# 程序数据目录（config/manifest/staging/logs 都在这）
+/data/
+/**/data/config.json
+/**/data/manifest.json
+/**/data/session.json
+/**/data/staging/
+/**/data/logs/
+# 账号登录令牌
+session.json
+*.session.json
+
+# ===================== 其它 =====================
+.DS_Store
+Thumbs.db
+*.log
+/temp/
+/docs_ui_*.png
+/_*.png

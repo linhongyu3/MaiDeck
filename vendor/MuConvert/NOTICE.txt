@@ -1,0 +1,18 @@
+MuConvert v0.4.2
+===============
+
+Source : https://github.com/MuNET-OSS/MuConvert
+Release: https://github.com/MuNET-OSS/MuConvert/releases/tag/0.4.2
+Asset  : MuConvert.exe (77,180,915 bytes, SHA-256 below)
+License: GNU Lesser General Public License v3.0 (LGPL-3.0) — see LICENSE
+         (Copyright (C) 2026 Starrah & MuNet Team)
+
+This directory ships the unmodified release executable as a separate
+command-line program. MaiDeck invokes it as a child process to convert Simai
+`maidata.txt` charts into MA2 (`MuConvert.exe <maidata.txt> -l <levels>`).
+MaiDeck itself is not derived from MuConvert's source code.
+
+No warranty; use at your own risk.
+
+SHA-256 of MuConvert.exe:
+7a20639b80565fb8a20d449007d5914231705dd32a9990e66a0c0d66b22bfef5
