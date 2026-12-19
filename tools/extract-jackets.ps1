@@ -43,7 +43,6 @@ Write-Host "[extract-jackets] StreamingAssets = $StreamingAssets"
 
 # ---------- 2) 定位 Python ----------
 $py = @(
-    "$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe",
     (Get-Command python -ErrorAction SilentlyContinue).Source,
     (Get-Command py -ErrorAction SilentlyContinue).Source
 ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
