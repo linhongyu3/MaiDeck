@@ -43,3 +43,6 @@ Thumbs.db
 /_*.png
 # build-only dependency (sparse clone, see vendor/README.md)
 /XV2-Tools/
+
+# 发布包（本地产出，不入库）
+/release/
