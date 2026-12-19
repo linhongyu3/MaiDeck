@@ -18,8 +18,9 @@ MaiDeck 是一个面向「舞萌 DX 日服 1.71（MAGiCAL）」的**原生 Windo
 ### 运行要求
 
 - Windows 10 / 11（x64）。
-- **.NET 10 Desktop Runtime**（精简版依赖它；用 `dotnet --list-runtimes` 可确认是否已安装 `Microsoft.WindowsDesktop.App 10.x`）。
-  - 未安装时，从 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) 下载安装即可。
+- 按发行形态二选一：
+  - **自包含版**（发行包 `release\MaiDeck-v*-win-x64-selfcontained.zip`）：已内置 .NET 10 运行时与 WPF，**无需安装 .NET**，解压即用。
+  - **精简版**（源码 `build.bat` 默认产物）：框架依赖，需先安装 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)（`dotnet --list-runtimes` 确认 `Microsoft.WindowsDesktop.App 10.x`）。
 
 ### 启动
 
@@ -114,19 +115,24 @@ MaiDeck 是一个面向「舞萌 DX 日服 1.71（MAGiCAL）」的**原生 Windo
 
 ## 五、体积与磁盘占用
 
-`app` 文件夹约 **123 MB**，主要构成：
+两种发行形态的 `app` 体积：
+
+| 形态 | app 大小 | 说明 |
+| --- | ---: | --- |
+| 精简版（框架依赖） | ~123 MB | 复用本机 .NET 10 运行时 |
+| 自包含版（内置 .NET 运行时） | ~370 MB | 无需安装 .NET，解压即用 |
+
+两版都包含以下不变的部分：
 
 | 内容 | 大小 | 说明 |
 | --- | ---: | --- |
 | MuConvert（Simai→MA2） | 73.7 MB | 第三方自包含单文件（LGPL-3.0），必需 |
 | 曲目封面 `assets\jackets.zip` | 45.9 MB | 1562 张日服封面打包为单文件，程序按需读取 |
-| MaiAudioConvert + WPF 程序本体 | ~2.6 MB | 框架依赖发布，复用本机 .NET 10 运行时 |
-| 其余（数据 / 日志） | <0.1 MB | 随使用增长 |
+| .NET 运行时（仅自包含版） | ~250 MB | 主程序与 MaiAudioConvert 各带一套 |
 
 说明：
 
 - 封面已合并为单个 `jackets.zip`，避免在 **exFAT（128 KB 簇）** 等大簇文件系统上被大量小文件撑大占用——单文件下「占用空间」趋近「实际大小」；复制到 NTFS（4 KB 簇）盘上同样接近实际大小。
-- 若目标机器会安装 .NET 10 Desktop Runtime，当前精简版即可；否则可用自包含方式重新发布（体积会增大，见下）。
 
 ---
 
