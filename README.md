@@ -13,26 +13,20 @@
 
 ```
 MaiDeck\
-  app\                    ★ 可运行的程序文件夹（约 122 MB）→ 双击 app\MaiDeck.exe
-    MaiDeck.exe           启动入口（约 210 KB）
-    MaiDeck.dll / MaiDeck.Core.dll / *.json
-    assets\              jackets.zip 45.86 MB（1562 张日服 1.71 曲目封面，单文件）+ default_cover.png（56 KB）
-    vendor\
-      MuConvert\         73.7 MB：Simai → MA2 转谱器（MuConvert v0.4.2）
-      MaiAudioConvert\   1.8 MB：包内音频 → 游戏 ACB/AWB 转码器（.NET 10 框架依赖版）
-    data\                程序数据（config.json、manifest.json、staging\、logs\）
-    README.md
   src\                   源码：MaiDeck（WPF）、MaiDeck.Core（核心库）、MaiAudioConvert（转码器源码）
   tests\                 83 个 C# 测试（零依赖运行器 + fixtures）
-  build.bat              重新构建 app\（保留 assets / vendor / data）
+  tools\                 封面提取 / MuConvert 下载等构建辅助脚本
+  assets\                构建输入：default_cover.png（已提交）；jackets.zip 由 scripts 在本机生成（不入库）
+  vendor\                构建输入：MuConvert / MaiAudioConvert（二进制不入库，见 vendor\README.md）
+  app\                   ★ 本地构建产物（约 122 MB）→ 双击 app\MaiDeck.exe（不入库）
+  .gitignore / LICENSE / THIRD-PARTY-NOTICES.md   开源仓库文件
+  build.bat              从 assets\ + vendor\ 装配出 app\，并保留 app\data
   启动 MaiDeck.bat        可选快捷启动器（启动 app\MaiDeck.exe）
   README.md
 ```
 
-- **不再有根目录 `assets\`、`vendor\` 的重复副本**（之前这俩就占了 238 MB）；`app\assets`、`app\vendor` 是唯一一份。
-- 删除了重复的 `start.bat`（`启动 MaiDeck.bat` 一个就够）。
-- 已经清掉 `app\data\staging` 里导入成功后不再需要的暂存文件。
-- 上级目录里的两个我们误生成的残留文件 `in`（GitHub API 响应）、`MainWindow.xaml.cs`（0 字节）已删除；`新建 文本文档.txt` 是 11 月 27 日的原有笔记（CHUNITHM 安装说明），不是残留，未动。
+- **仓库只提交源码**：`app\`、`vendor\MuConvert\MuConvert.exe`、`vendor\MaiAudioConvert\`、`assets\jackets.zip` 以及所有用户数据都在 `.gitignore` 里。克隆后按「开源从零构建」小节在本机生成。
+- 曲目封面（1562 张 JPEG）版权归 SEGA/曲目版权方，**永不提交**；由 `tools\extract-jackets.ps1` 从玩家本机游戏生成。
 
 ### 运行要求：.NET 10 Desktop Runtime
 
@@ -201,9 +195,27 @@ MaiDeck\
 
 ## 六、测试与开发
 
-**重新构建**（需要 .NET 10 SDK）：运行 `build.bat`。它会发布精简版 WPF 应用到 `app\`，并保留原有 `app\assets`、`app\vendor`、`app\data`；`README.md` 会同步到 `app\README.md`。构建前请先关闭正在运行的 MaiDeck.exe。
+### 开源从零构建（clean clone）
 
-**封面打包**：`app\assets\jackets.zip`（条目名 `{曲目ID:06}.jpg`，共 1562 个）由 `JacketService` 直接按需读取；`app\assets\default_cover.png` 为默认封面。`JacketService` 顺序仍为：游戏 `LocalAssets`（含自制曲）→ zip 内官曲封面 → 默认封面（文件夹版不联网抓图）。
+克隆后没有 `app\`，也没有第三方二进制 / 封面，按下面顺序在本机生成（需要 .NET 10 SDK + Python 3）：
+
+```powershell
+# 1) 从玩家本机游戏提取曲目封面 -> assets\jackets.zip（首次会自动 pip install UnityPy）
+powershell -ExecutionPolicy Bypass -File tools\extract-jackets.ps1 -StreamingAssets "I:\maimai1.71\maimai1.71\Package\Sinmai_Data\StreamingAssets"
+
+# 2) 下载 MuConvert（LGPL-3.0，Simai -> MA2）
+powershell -ExecutionPolicy Bypass -File tools\fetch-muconvert.ps1
+
+# 3) 构建 MaiAudioConvert（依赖 XV2-Tools/AcbCore + NAudio，见 src\MaiAudioConvert\README.md）
+#    产物放入 vendor\MaiAudioConvert\，并把 nopreview.acb 模板也放进去（见 vendor\README.md）
+
+# 4) 构建 WPF 应用，装配出 app\
+build.bat
+```
+
+**增量重建**（已有 `app\`）：直接运行 `build.bat`。它会重新 publish，并从根目录 `assets\` + `vendor\` 重新装配 `app\assets`、`app\vendor`，同时**保留 `app\data`**（用户的 config / manifest / 日志）；`README.md` 同步到 `app\README.md`。构建前先关闭正在运行的 MaiDeck.exe。
+
+**封面打包**：`assets\jackets.zip`（条目名 `{musicId % 10000:06}.jpg`，由 `tools\extract-jackets.ps1` 从玩家本机游戏生成）由 `JacketService` 直接按需读取；`assets\default_cover.png`（已提交，本项目的默认封面）。`JacketService` 顺序：游戏 `LocalAssets`（含自制曲）→ zip 内曲目封面（按 `musicId % 10000` 别名）→ 默认封面（文件夹版不联网抓图）。
 
 **测试**（83 个，自包含；Aqua 测试使用 mock HTTP）：
 
@@ -213,7 +225,7 @@ dotnet run --project tests\MaiDeck.Tests -c Release
 # CatalogTests 5、JacketTests 4、GamePathSettingsTests 5（含 ProgramDataIsInsideAppFolder_OnlySessionInAppData）、SessionTests 3
 ```
 
-- 测试直接使用 `app\assets`、`app\vendor`（`FindAppRoot` 支持 `app\assets` 布局）；不再有根目录副本。
+- 测试直接使用 `app\assets`、`app\vendor`（`FindAppRoot` 支持 `app\assets` 布局）；`app\` 是本机构建产物。
 - 覆盖：Simai→MA2（真实 MuConvert）、MA2 包、Music.xml 字段、ID/别名冲突、失败回滚、移除、安全删除、包内 WAV→ACB/AWB 转码 / `cueName.id` / 清理、Aqua Net 登录/错误映射/B50 归一化/示例、曲库、封面、路径解析与持久化、会话、存储布局（程序数据在 app\data、账号只在 AppData）。
 - UI Automation 已验证：精简版从 `app\MaiDeck.exe` 启动、B50 真实账号（Rating 93）、示例（15608）、`99 Glooms` 已导入列表（1 首）、设置页数据目录显示 `app\data` 与账号文件路径、无 .NET 自包含运行时；`MaiAudioConvert` 精简版完成真实 ACB 解码/转码验证。
 - Aime 卡页实测：默认读 `DEVICE\aime.txt` → 匹配卡 #31030、Rating 93、9 次最近游玩、9 张已游玩谱面；无读卡器时点「读取实体 Aime 卡」显示未检测到 PC/SC 读卡器；手动输入实体 Aime 卡号 → `PHYSICAL CARD` 并读取真实游戏数据。
