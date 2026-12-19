@@ -1,15 +1,15 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo [MaiDeck] Building slim folder app (framework-dependent; needs .NET 10 Desktop Runtime) ...
+echo [MaiDeck] Building slim folder app - framework-dependent, needs .NET 10 Desktop Runtime.
 
 rem ---- preflight: build inputs present? ----
 if not exist "assets\default_cover.png" (
-  echo [MaiDeck] Missing assets\default_cover.png - run tools\extract-jackets.ps1 first (see README).
+  echo [MaiDeck] Missing assets\default_cover.png - run tools\extract-jackets.ps1 first, see README.
   goto fail
 )
 if not exist "vendor\MuConvert\MuConvert.exe" (
-  echo [MaiDeck] Missing vendor\MuConvert\MuConvert.exe - run tools\fetch-muconvert.ps1 first (see README).
+  echo [MaiDeck] Missing vendor\MuConvert\MuConvert.exe - run tools\fetch-muconvert.ps1 first, see README.
   goto fail
 )
 
