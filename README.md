@@ -18,9 +18,9 @@ MaiDeck 是一个面向「舞萌 DX 日服 1.71（MAGiCAL）」的**原生 Windo
 ### 运行要求
 
 - Windows 10 / 11（x64）。
-- 按发行形态二选一：
-  - **自包含版**（发行包 `release\MaiDeck-v*-win-x64-selfcontained.zip`）：已内置 .NET 10 运行时与 WPF，**无需安装 .NET**，解压即用。
-  - **精简版**（源码 `build.bat` 默认产物）：框架依赖，需先安装 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)（`dotnet --list-runtimes` 确认 `Microsoft.WindowsDesktop.App 10.x`）。
+- 按发行形态二选一（`release\` 下的两个发行包）：
+  - **完整版 `MaiDeck-v*-win-x64-full.zip`**：已内置 .NET 10 运行时与 WPF，**无需安装 .NET**，解压即用（约 370 MB / 压缩 182 MB）。
+  - **精简版 `MaiDeck-v*-win-x64-lite.zip`**：框架依赖，需先安装 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)（`dotnet --list-runtimes` 可确认 `Microsoft.WindowsDesktop.App 10.x`；约 123 MB / 压缩 78 MB）。
 
 ### 启动
 
@@ -117,10 +117,10 @@ MaiDeck 是一个面向「舞萌 DX 日服 1.71（MAGiCAL）」的**原生 Windo
 
 两种发行形态的 `app` 体积：
 
-| 形态 | app 大小 | 说明 |
-| --- | ---: | --- |
-| 精简版（框架依赖） | ~123 MB | 复用本机 .NET 10 运行时 |
-| 自包含版（内置 .NET 运行时） | ~370 MB | 无需安装 .NET，解压即用 |
+| 形态 | 发行包 | app 大小 | 说明 |
+| --- | --- | ---: | --- |
+| 精简版（框架依赖） | `MaiDeck-v*-win-x64-lite.zip` | ~123 MB | 复用本机 .NET 10 运行时 |
+| 完整版（内置 .NET 运行时） | `MaiDeck-v*-win-x64-full.zip` | ~370 MB | 无需安装 .NET，解压即用 |
 
 两版都包含以下不变的部分：
 
